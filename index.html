@@ -1,0 +1,2160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gold Exchange | Precious Metals Trading</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #0a2540;
+            --dark-blue: #061b2e;
+            --medium-blue: #1a365d;
+            --light-blue: #2d4a7c;
+            --gold: #ffd700;
+            --dark-gold: #b39700;
+            --light-gold: #fff9e6;
+            --light-gray: #f5f7fa;
+            --dark-gray: #333;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light-gray);
+            color: var(--dark-gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .top-bar {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            padding: 0.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .top-left {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .top-left span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .top-left i {
+            color: var(--gold);
+        }
+
+        .top-right {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .top-right a {
+            color: var(--white);
+            transition: var(--transition);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .top-right a:hover {
+            color: var(--gold);
+            background-color: rgba(255, 215, 0, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Language Toggle Styles */
+        .language-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-left: 1rem;
+        }
+
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .lang-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+            border-color: var(--gold);
+        }
+
+        .lang-btn.active {
+            background: var(--gold);
+            color: var(--dark-blue);
+            font-weight: 600;
+        }
+
+        /* Mobile Language Toggle in Sidebar */
+        .sidebar-language-toggle {
+            margin: 1.5rem 0;
+            padding: 1rem;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-lang-buttons {
+            display: flex;
+            gap: 0.8rem;
+            justify-content: center;
+        }
+
+        .sidebar-lang-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            flex: 1;
+            text-align: center;
+        }
+
+        .sidebar-lang-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+            border-color: var(--gold);
+        }
+
+        .sidebar-lang-btn.active {
+            background: var(--gold);
+            color: var(--dark-blue);
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--primary-blue);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-image {
+            height: 75px;
+            width: auto;
+        }
+
+        .logo-image img {
+            height: 100%;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .desktop-nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links-desktop {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links-desktop a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links-desktop a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links-desktop a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background-color: var(--gold);
+            bottom: 0;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        .nav-links-desktop a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links-desktop a.active {
+            color: var(--gold);
+        }
+
+        .nav-links-desktop a.active::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 300px;
+            height: 100vh;
+            background-color: var(--primary-blue);
+            padding: 2rem;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+            transition: right 0.3s ease;
+            z-index: 1002;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-nav.active {
+            right: 0;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            background-image: linear-gradient(to right,
+                    var(--gold) 20%,
+                    transparent 20%);
+            background-size: 100% 2px;
+            background-repeat: no-repeat;
+            background-position: bottom left;
+        }
+
+        .sidebar-header h3 {
+            color: var(--gold);
+            font-size: 1.5rem;
+        }
+
+        .close-sidebar {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-sidebar:hover {
+            color: var(--gold);
+            transform: rotate(90deg);
+        }
+
+        .sidebar-nav .nav-links {
+            list-style: none;
+            flex-grow: 1;
+        }
+
+        .sidebar-nav .nav-links li {
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .sidebar-nav .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.2rem;
+            padding: 0.8rem 0;
+            display: block;
+            transition: var(--transition);
+            position: relative;
+            border-radius: 0;
+            background: none;
+        }
+
+        .sidebar-nav .nav-links a:hover {
+            color: var(--gold);
+            padding-left: 10px;
+            background: none;
+            transform: none;
+        }
+
+        .sidebar-nav .nav-links a.active {
+            color: var(--gold);
+            font-weight: bold;
+            background: none;
+            border: none;
+            box-shadow: none;
+        }
+
+        .sidebar-nav .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--gold);
+            border-radius: 2px;
+        }
+
+        .sidebar-nav .nav-links a.active:hover {
+            padding-left: 10px;
+            background: none;
+        }
+
+        .sidebar-footer {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1001;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Full Screen Carousel */
+        .fullscreen-carousel {
+            position: relative;
+            width: 100%;
+            height: 90vh;
+            overflow: hidden;
+            margin-top: 0;
+        }
+
+        .carousel {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 100%;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .carousel-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--dark-blue);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            color: var(--gold);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-btn:hover {
+            background: var(--gold);
+            color: var(--dark-blue);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-btn.prev {
+            left: 2rem;
+        }
+
+        .carousel-btn.next {
+            right: 2rem;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 1rem;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .carousel-dot.active {
+            background: var(--gold);
+            transform: scale(1.2);
+        }
+
+        /* RM Gold Exchange Introduction */
+        .rm-gold-intro {
+            margin: 4rem 0;
+        }
+
+        .rm-intro-content {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .rm-intro-text {
+            flex: 1;
+        }
+
+        .rm-intro-text h2 {
+            color: var(--primary-blue);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .rm-intro-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--dark-gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .rm-intro-image {
+            flex: 1;
+        }
+
+        .rm-intro-image img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        strong em {
+            color: var(--dark-blue);
+            font-style: italic;
+            font-size: medium;
+        }
+
+        /* Why Choose Section */
+        .why-choose-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--light-gray), var(--white));
+            position: relative;
+        }
+
+        /* FAQ Section Styles */
+        .faq-section {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary-blue);
+        }
+
+        .faq-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 12px;
+        }
+
+        .faq-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--dark-gold));
+            border-radius: 2px;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .faq-item {
+            background: var(--light-gray);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .faq-question {
+            padding: 20px 25px;
+            background: linear-gradient(to right, var(--primary-blue), var(--medium-blue));
+            color: var(--white);
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            background: linear-gradient(to right, var(--medium-blue), var(--light-blue));
+        }
+
+        .faq-question i {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            background-color: var(--white);
+        }
+
+        .faq-answer.active {
+            padding: 25px;
+            max-height: 1000px;
+        }
+
+        .faq-answer p {
+            color: var(--dark-gray);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        /* Section Title */
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.6rem;
+            color: var(--dark-blue);
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 12px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--dark-gold));
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            margin-top: 15px;
+            font-size: 1.1rem;
+            color: var(--medium-blue);
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        /* Feature Card */
+        .feature-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 40px 30px;
+            box-shadow: 0 8px 24px rgba(6, 27, 46, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            position: relative;
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(6, 27, 46, 0.12);
+            border-color: rgba(255, 215, 0, 0.25);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 4px;
+            width: 100%;
+            background: linear-gradient(90deg, var(--gold), var(--dark-gold));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--dark-blue), var(--primary-blue));
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            color: var(--dark-blue);
+        }
+
+        .feature-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: rgba(0, 0, 0, 0.06);
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .feature-card:hover .feature-number {
+            color: var(--gold);
+            opacity: 0.2;
+            transform: translateY(-2px);
+        }
+
+        .feature-content h3 {
+            font-size: 1.45rem;
+            color: var(--dark-blue);
+            margin-bottom: 12px;
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        .feature-content h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .feature-card:hover .feature-content h3::after {
+            width: 80px;
+        }
+
+        .feature-content p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--medium-blue);
+        }
+
+        .feature-link {
+            margin-top: 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            text-decoration: none;
+            background: rgba(255, 215, 0, 0.12);
+            border-radius: 6px;
+            transition: background 0.3s ease, transform 0.3s ease, color 0.3s ease;
+        }
+
+        .feature-link:hover {
+            background: rgba(255, 215, 0, 0.2);
+            color: var(--gold);
+            transform: translateX(4px);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(to right, var(--dark-blue), var(--primary-blue));
+            color: var(--white);
+            padding: 80px 0 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-wave {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background-size: cover;
+            opacity: 0.25;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-column h3 {
+            color: var(--gold);
+            margin-bottom: 18px;
+            font-size: 1.4rem;
+        }
+
+        .footer-column p {
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+            transform: translateX(4px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            color: var(--dark-blue);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .copyright a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            width: 45px;
+            height: 45px;
+            background-color: var(--gold);
+            color: var(--dark-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 999;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--light-blue);
+            color: #ffd700;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ANIMATION CLASSES */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .stagger-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .stagger-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .stagger-delay-4 {
+            transition-delay: 0.4s;
+        }
+
+        .stagger-delay-5 {
+            transition-delay: 0.5s;
+        }
+
+        .stagger-delay-6 {
+            transition-delay: 0.6s;
+        }
+
+        /* ============================================= */
+        /* MOBILE RESPONSIVE STYLES - UPDATED */
+        /* ============================================= */
+
+        @media screen and (max-width: 992px) {
+            .desktop-nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .top-bar-content {
+                flex-direction: column;
+                gap: 0.8rem;
+                text-align: center;
+                padding: 0.8rem 1rem;
+            }
+
+            .top-left {
+                justify-content: center;
+                gap: 1.2rem;
+                flex-wrap: wrap;
+            }
+
+            .top-left span {
+                font-size: 0.9rem;
+                white-space: normal;
+                text-align: center;
+            }
+
+            .top-right {
+                justify-content: center;
+                margin-top: 0.5rem;
+            }
+
+            .language-toggle {
+                margin-left: 0;
+                margin-top: 0.5rem;
+            }
+
+            .rm-intro-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 2.5rem;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+
+            /* Fix sidebar scrolling */
+            .sidebar-nav {
+                overflow-y: auto;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            .fullscreen-carousel {
+                height: 400px;
+            }
+
+            .carousel-btn {
+                width: 35px;
+                height: 35px;
+                font-size: 0.9rem;
+            }
+
+            .carousel-btn.prev {
+                left: 0.8rem;
+            }
+
+            .carousel-btn.next {
+                right: 0.8rem;
+            }
+
+            .carousel-dots {
+                bottom: 1rem;
+                gap: 0.6rem;
+            }
+
+            .carousel-dot {
+                width: 8px;
+                height: 8px;
+            }
+
+            .section-title {
+                margin-bottom: 40px;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+                padding-bottom: 10px;
+            }
+
+            .section-subtitle {
+                font-size: 1rem;
+                padding: 0 1rem;
+            }
+
+            .rm-gold-intro {
+                margin: 3rem 0;
+            }
+
+            .rm-intro-text h2 {
+                font-size: 2rem;
+            }
+
+            .rm-intro-text p {
+                font-size: 1rem;
+                line-height: 1.6;
+            }
+
+            .why-choose-section {
+                padding: 60px 0;
+            }
+
+            .faq-section {
+                padding: 60px 0;
+            }
+
+            .faq-title h2 {
+                font-size: 2rem;
+            }
+
+            .faq-question {
+                padding: 16px 20px;
+                font-size: 1.1rem;
+            }
+
+            .faq-answer.active {
+                padding: 20px;
+            }
+
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            .feature-card {
+                padding: 30px 20px;
+            }
+
+            .feature-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.3rem;
+            }
+
+            .feature-content h3 {
+                font-size: 1.3rem;
+            }
+
+            .feature-content p {
+                font-size: 0.95rem;
+            }
+        }
+
+        @media screen and (max-width: 576px) {
+            .top-bar {
+                padding: 0.4rem 0;
+            }
+
+            .top-bar-content {
+                padding: 0.5rem;
+                gap: 0.6rem;
+            }
+
+            .top-left {
+                flex-direction: column;
+                gap: 0.6rem;
+            }
+
+            .top-left span {
+                font-size: 0.85rem;
+                justify-content: center;
+            }
+
+            .top-right {
+                gap: 0.8rem;
+            }
+
+            .top-right a {
+                width: 28px;
+                height: 28px;
+                font-size: 0.85rem;
+            }
+
+            .language-toggle {
+                margin-top: 0.3rem;
+            }
+
+            .lang-btn {
+                padding: 0.25rem 0.6rem;
+                font-size: 0.75rem;
+            }
+
+            .fullscreen-carousel {
+                height: 300px;
+            }
+
+            .carousel-btn {
+                width: 30px;
+                height: 30px;
+                font-size: 0.8rem;
+            }
+
+            .carousel-btn.prev {
+                left: 0.5rem;
+            }
+
+            .carousel-btn.next {
+                right: 0.5rem;
+            }
+
+            .nav-content {
+                padding: 0.6rem 1rem;
+            }
+
+            .logo-image {
+                height: 60px;
+            }
+
+            .mobile-menu-btn {
+                font-size: 1.3rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .rm-intro-text h2 {
+                font-size: 1.8rem;
+            }
+
+            .sidebar-nav {
+                width: 280px;
+                padding: 1.5rem;
+            }
+
+            .sidebar-header h3 {
+                font-size: 1.3rem;
+            }
+
+            .sidebar-nav .nav-links a {
+                font-size: 1.1rem;
+                padding: 0.7rem 0;
+            }
+
+            .back-to-top {
+                bottom: 1rem;
+                right: 1rem;
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer-column h3 {
+                font-size: 1.3rem;
+            }
+
+            .footer-column p {
+                font-size: 0.95rem;
+            }
+
+            .social-links a {
+                width: 35px;
+                height: 35px;
+            }
+
+            .copyright {
+                font-size: 0.85rem;
+                padding-top: 20px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .top-bar {
+                font-size: 0.8rem;
+                padding: 0.3rem 0;
+            }
+
+            .top-bar-content {
+                padding: 0.4rem;
+            }
+
+            .top-left span {
+                font-size: 0.8rem;
+            }
+
+            .top-left i {
+                font-size: 0.8rem;
+            }
+
+            .nav-content {
+                padding: 0.5rem;
+            }
+
+            .logo-image {
+                height: 50px;
+            }
+
+            .fullscreen-carousel {
+                height: 250px;
+            }
+
+            .section-title h2 {
+                font-size: 1.6rem;
+            }
+
+            .section-subtitle {
+                font-size: 0.95rem;
+            }
+
+            .rm-intro-text h2 {
+                font-size: 1.6rem;
+            }
+
+            .rm-intro-text p {
+                font-size: 0.95rem;
+            }
+
+            .feature-card {
+                padding: 25px 18px;
+            }
+
+            .faq-question {
+                padding: 14px 18px;
+                font-size: 1rem;
+            }
+
+            .faq-answer.active {
+                padding: 18px;
+            }
+
+            .faq-answer p {
+                font-size: 0.95rem;
+            }
+
+            .sidebar-nav {
+                width: 260px;
+                padding: 1.2rem;
+            }
+
+            .sidebar-nav .nav-links a {
+                font-size: 1rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+        }
+
+        @media screen and (max-width: 360px) {
+            .top-left span {
+                font-size: 0.75rem;
+            }
+
+            .fullscreen-carousel {
+                height: 220px;
+            }
+
+            .section-title h2 {
+                font-size: 1.5rem;
+            }
+
+            .rm-intro-text h2 {
+                font-size: 1.5rem;
+            }
+
+            .sidebar-nav {
+                width: 240px;
+                padding: 1rem;
+            }
+
+            .back-to-top {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar-nav" id="sidebarNav">
+        <div class="sidebar-header">
+            <h3 class="language-text" data-english="RM Gold Exchange" data-tamil="ஆர் எம் கோல்ட் எக்ஸ்சேஞ்ச்">RM Gold
+                Exchange</h3>
+            <button class="close-sidebar" id="closeSidebar">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="index.html" class="nav-link active" data-page="home" data-english="Home"
+                    data-tamil="முகப்பு">Home</a></li>
+            <li><a href="about.html" class="nav-link" data-page="about" data-english="About"
+                    data-tamil="எங்களைப் பற்றி">About</a></li>
+            <li><a href="services.html" class="nav-link" data-page="services" data-english="Services"
+                    data-tamil="சேவைகள்">Services</a></li>
+            <li><a href="contact.html" class="nav-link" data-page="contact" data-english="Contact"
+                    data-tamil="தொடர்புக்கு">Contact</a></li>
+        </ul>
+
+        <!-- Language Toggle in Sidebar -->
+        <div class="sidebar-language-toggle">
+            <div class="sidebar-lang-buttons">
+                <button class="sidebar-lang-btn active" id="sidebarEnglishBtn" onclick="switchLanguage('en')">
+                    English
+                </button>
+                <button class="sidebar-lang-btn" id="sidebarTamilBtn" onclick="switchLanguage('ta')">
+                    தமிழ்
+                </button>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <p class="language-text"
+                data-english="&copy; 2026  RM Gold Exchange, Secure Your Wealth With Precious Metals"
+                data-tamil=" &copy; 2026 ஆர் எம் கோல்ட் எக்ஸ்சேஞ்ச், உங்கள் செல்வத்தை விலைமதிப்புள்ள உலோகங்களில் பாதுகாக்கவும்">
+                RM Gold Exchange &copy; 2026<br>Secure Your Wealth With Precious Metals
+            </p>
+        </div>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="top-bar">
+            <div class="container top-bar-content">
+                <!-- LEFT INFO -->
+                <div class="top-left">
+                    <span><i class="fas fa-map-marker-alt"></i>
+                        <span class="language-text" data-english="Tiruppur, Coimbatore"
+                            data-tamil="திருப்பூர், கோயம்புத்தூர்">Tiruppur, Coimbatore</span>
+                    </span>
+                    <span><i class="fas fa-envelope"></i> rmgoldexchange@gmail.com</span>
+                    <span><i class="fas fa-phone"></i> 70944 40944, 70944 41944</span>
+                </div>
+
+                <!-- RIGHT SOCIAL ICONS -->
+                <div class="top-right">
+                    <a href="https://www.facebook.com/share/16ahFnppW4/"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/rmgoldexchange?igsh=dzllNWpsMGdqMXI4"><i
+                            class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/917094440944?text=Hello%20I%20am%20interested%20in%20your%20services"><i
+                            class="fab fa-whatsapp"></i></a>
+                </div>
+
+                <!-- Language Toggle for Desktop -->
+                <div class="language-toggle">
+                    <button class="lang-btn active" id="englishBtn" onclick="switchLanguage('en')">
+                        English
+                    </button>
+                    <button class="lang-btn" id="tamilBtn" onclick="switchLanguage('ta')">
+                        தமிழ்
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <nav>
+            <div class="container nav-content">
+                <div class="logo">
+                    <div class="logo-image">
+                        <img src="./images/logo-bg-remover.png" alt="Gold Exchange Logo">
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="desktop-nav">
+                    <ul class="nav-links-desktop">
+                        <li><a href="index.html" class="nav-link active" data-page="home" data-english="Home"
+                                data-tamil="முகப்பு">Home</a></li>
+                        <li><a href="about.html" class="nav-link" data-page="about" data-english="About"
+                                data-tamil="எங்களைப் பற்றி">About</a></li>
+                        <li><a href="services.html" class="nav-link" data-page="services" data-english="Services"
+                                data-tamil="சேவைகள்">Services</a></li>
+                        <li><a href="contact.html" class="nav-link" data-page="contact" data-english="Contact"
+                                data-tamil="தொடர்புக்கு">Contact</a></li>
+                    </ul>
+                </div>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <!-- Full Screen Carousel -->
+            <div class="fullscreen-carousel">
+                <div class="carousel" id="carousel">
+                    <!-- Slide 1 -->
+                    <div class="carousel-slide">
+                        <img src="./images/banner/banner1.png" alt="Gold Bars">
+                        <div class="carousel-overlay">
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="carousel-slide">
+                        <img src="./images/banner/banner2.png" alt="Gold Coins">
+                        <div class="carousel-overlay">                  
+                                  </div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="carousel-slide">
+                        <img src="./images/banner/banner3.png" alt="Gold Investment">
+                        <div class="carousel-overlay">
+                        </div>
+                    </div>
+                    <!-- Slide 4 -->
+                    <div class="carousel-slide">
+                        <img src="./images/banner/banner4.png" alt="Secure Vault">
+                        <div class="carousel-overlay">
+                        </div>
+                    </div>
+                       <!-- Slide 5 -->
+                    <div class="carousel-slide">
+                        <img src="./images/banner/banner5.png" alt="Secure Vault">
+                        <div class="carousel-overlay">
+                        </div>
+                    </div>
+                       <!-- Slide 6 -->
+                    <div class="carousel-slide">
+                        <img src="./images/banner/banner6.png" alt="Secure Vault">
+                        <div class="carousel-overlay">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel-btn prev" id="prevBtn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-btn next" id="nextBtn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+
+                <div class="carousel-dots" id="carouselDots">
+                    <!-- Dots will be generated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="container">
+                <!-- RM Gold Exchange Introduction -->
+                <div class="rm-gold-intro">
+                    <div class="rm-intro-content">
+                        <div class="rm-intro-text animate-on-scroll">
+                            <h2 class="language-text" data-english="RM Gold Exchange"
+                                data-tamil="ஆர் எம் கோல்ட் எக்ஸ்சேஞ்ச்">RM Gold Exchange</h2>
+                            <p><strong class="language-text"
+                                    data-english="Trusted Gold Exchange in Tiruppur & Coimbatore"
+                                    data-tamil="திருப்பூர் & கோயம்புத்தூரில் நம்பிக்கையான தங்க பரிமாற்றம்">Trusted Gold
+                                    Exchange in Tiruppur & Coimbatore</strong></p> <br>
+                            <p class="language-text"
+                                data-english="RM Gold Exchange is a trusted gold exchange in Tiruppur and Coimbatore. We offer <strong><em>Instant Cash for gold </em></strong>at the best market rates. With 5+ years of experience, we buy jewelry, coins, biscuits, and old or broken gold. Our expert team ensures transparent valuation and accurate weight measurement. Same-day cash payout is guaranteed."
+                                data-tamil="ஆர் எம் கோல்ட் எக்ஸ்சேஞ்ச் திருப்பூர் மற்றும் கோயம்புத்தூரில் நம்பகமான தங்க பரிமாற்ற நிறுவனம். சிறந்த சந்தை விகிதங்களில் <strong><em>தங்கத்திற்கு உடனடி பணம்</em></strong> வழங்கப்படுகிறது. 5 ஆண்டுகளுக்கும் மேலான அனுபவத்துடன் நகை, நாணயங்கள், பிஸ்கட் மற்றும் பழைய அல்லது உடைந்த தங்கம் வாங்கப்படுகிறது. வெளிப்படையான தங்க மதிப்பீடு மற்றும் துல்லியமான எடை அளவீடு உறுதி செய்யப்படுகிறது. அதே நாள் பண விநியோகம் உறுதி.">
+
+                                RM Gold Exchange is a trusted gold exchange in Tiruppur and Coimbatore.<br>
+                                We offer <strong><em>Instant Cash</em></strong> for gold at the best market rates.<br>
+                                With 5+ years of experience, we buy jewelry, coins, biscuits, and old or broken
+                                gold.<br>
+                                Our expert team ensures transparent valuation and accurate weight measurement.<br>
+                                Same-day cash payout is guaranteed.
+                            </p>
+
+
+                        </div>
+                        <div class="rm-intro-image animate-on-scroll stagger-delay-1">
+                            <img src="./images/image4.webp" alt="Gold Exchange Store">
+                        </div>
+                    </div>
+                </div>
+
+                <section class="why-choose-section">
+                    <div class="container">
+                        <div class="section-title">
+                            <h2 class="animate-on-scroll language-text" data-english="Why Choose RM Gold Exchange?"
+                                data-tamil="ஏன் ஆர் எம் கோல்ட் எக்ஸ்சேஞ்சை தேர்வு செய்ய வேண்டும்?">Why Choose RM Gold
+                                Exchange?</h2>
+                            <p class="section-subtitle animate-on-scroll stagger-delay-1 language-text"
+                                data-english="Trusted gold buying services with instant cash and complete transparency"
+                                data-tamil="உடனடி பணம் மற்றும் முழுமையான வெளிப்படைத்தன்மையுடன் நம்பிக்கையான தங்க வாங்கும் சேவைகள்">
+                                Trusted gold buying services with instant cash and complete transparency
+                            </p>
+                        </div>
+
+                        <div class="features-grid">
+
+                            <!-- Feature 01 -->
+                            <div class="feature-card animate-on-scroll stagger-delay-1">
+                                <div class="feature-icon-container">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-shield-alt"></i>
+                                    </div>
+                                    <span class="feature-number">01</span>
+                                </div>
+                                <div class="feature-content">
+                                    <h3 class="language-text" data-english="Safe & Secure Transactions"
+                                        data-tamil="பாதுகாப்பான பரிவர்த்தனைகள்">Safe & Secure Transactions</h3>
+                                    <p class="language-text"
+                                        data-english="Your gold is handled with complete care and security. All transactions are conducted in a safe, professional, and trustworthy environment."
+                                        data-tamil="உங்கள் தங்கம் முழுமையான கவனிப்பு மற்றும் பாதுகாப்புடன் கையாளப்படுகிறது. அனைத்து பரிவர்த்தனைகளும் பாதுகாப்பான, தொழில்முறை மற்றும் நம்பிக்கையான சூழலில் மேற்கொள்ளப்படுகின்றன.">
+                                        Your gold is handled with complete care and security. All transactions are
+                                        conducted in a safe, professional, and trustworthy environment.
+                                    </p>
+                                    <div class="feature-hover"></div>
+                                </div>
+                            </div>
+
+                            <!-- Feature 02 -->
+                            <div class="feature-card animate-on-scroll stagger-delay-2">
+                                <div class="feature-icon-container">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-weight-hanging"></i>
+                                    </div>
+                                    <span class="feature-number">02</span>
+                                </div>
+                                <div class="feature-content">
+                                    <h3 class="language-text" data-english="Accurate Gold Testing"
+                                        data-tamil="துல்லியமான தங்க சோதனை">Accurate Gold Testing</h3>
+                                    <p class="language-text"
+                                        data-english="We use certified machines and precise weighing methods to test your gold purity and weight right in front of you."
+                                        data-tamil="உங்கள் தங்கத் தூய்மை மற்றும் எடையை நீங்களே சோதிக்க சான்றளிக்கப்பட்ட இயந்திரங்கள் மற்றும் துல்லியமான எடை முறைகளைப் பயன்படுத்துகிறோம்.">
+                                        We use certified machines and precise weighing methods to test your gold purity
+                                        and weight right in front of you.
+                                    </p>
+                                    <div class="feature-hover"></div>
+                                </div>
+                            </div>
+
+                            <!-- Feature 03 -->
+                            <div class="feature-card animate-on-scroll stagger-delay-3">
+                                <div class="feature-icon-container">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-eye"></i>
+                                    </div>
+                                    <span class="feature-number">03</span>
+                                </div>
+                                <div class="feature-content">
+                                    <h3 class="language-text" data-english="100% Transparent Valuation"
+                                        data-tamil="100% வெளிப்படையான மதிப்பீடு">100% Transparent Valuation</h3>
+                                    <p class="language-text"
+                                        data-english="Our valuation process is completely transparent. You can clearly see how the value of your gold is calculated."
+                                        data-tamil="எங்கள் மதிப்பீட்டு செயல்முறை முற்றிலும் வெளிப்படையானது. உங்கள் தங்கத்தின் மதிப்பு எவ்வாறு கணக்கிடப்படுகிறது என்பதை நீங்கள் தெளிவாகக் காணலாம்.">
+                                        Our valuation process is completely transparent. You can clearly see how the
+                                        value of your gold is calculated.
+                                    </p>
+                                    <div class="feature-hover"></div>
+                                </div>
+                            </div>
+
+                            <!-- Feature 04 -->
+                            <div class="feature-card animate-on-scroll stagger-delay-4">
+                                <div class="feature-icon-container">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-bolt"></i>
+                                    </div>
+                                    <span class="feature-number">04</span>
+                                </div>
+                                <div class="feature-content">
+                                    <h3 class="language-text" data-english="Instant Cash Payment"
+                                        data-tamil="உடனடி பணம் செலுத்துதல்">Instant Cash Payment</h3>
+                                    <p class="language-text"
+                                        data-english="Receive instant cash or immediate bank transfer once the gold evaluation is completed and approved."
+                                        data-tamil="தங்க மதிப்பீடு முடிந்து ஒப்புதல் பெற்றவுடன் உடனடி பணம் அல்லது உடனடி வங்கி பரிமாற்றத்தைப் பெறுங்கள்.">
+                                        Receive instant cash or immediate bank transfer once the gold evaluation is
+                                        completed and approved.
+                                    </p>
+                                    <div class="feature-hover"></div>
+                                </div>
+                            </div>
+
+                            <!-- Feature 05 -->
+                            <div class="feature-card animate-on-scroll stagger-delay-5">
+                                <div class="feature-icon-container">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-file-invoice"></i>
+                                    </div>
+                                    <span class="feature-number">05</span>
+                                </div>
+                                <div class="feature-content">
+                                    <h3 class="language-text" data-english="No Bill Required"
+                                        data-tamil="பில் தேவையில்லை">No Bill Required</h3>
+                                    <p class="language-text"
+                                        data-english="You can sell your gold even without a purchase bill. Valid ID proof is sufficient for a smooth and hassle-free process."
+                                        data-tamil="வாங்கிய பில் இல்லாமல் கூட நீங்கள் உங்கள் தங்கத்தை விற்கலாம். மென்மையான மற்றும் தொந்தரவு இல்லாத செயல்முறைக்கு செல்லுபடியாகும் அடையாள ஆதாரம் போதுமானது.">
+                                        You can sell your gold even without a purchase bill. Valid ID proof is
+                                        sufficient for a smooth and hassle-free process.
+                                    </p>
+                                    <div class="feature-hover"></div>
+                                </div>
+                            </div>
+
+                            <!-- Feature 06 -->
+                            <div class="feature-card animate-on-scroll stagger-delay-6">
+                                <div class="feature-icon-container">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-award"></i>
+                                    </div>
+                                    <span class="feature-number">06</span>
+                                </div>
+                                <div class="feature-content">
+                                    <h3 class="language-text" data-english="Trusted Experience"
+                                        data-tamil="நம்பிக்கையான அனுபவம்">Trusted Experience</h3>
+                                    <p class="language-text"
+                                        data-english="With years of experience in gold buying, we are trusted by thousands of customers across Tamil Nadu."
+                                        data-tamil="தங்கம் வாங்குவதில் ஆண்டுகளான அனுபவத்துடன், தமிழ்நாடு முழுவதும் ஆயிரக்கணக்கான வாடிக்கையாளர்களால் நாங்கள் நம்பப்படுகிறோம்.">
+                                        With years of experience in gold buying, we are trusted by thousands of
+                                        customers across Tamil Nadu.
+                                    </p>
+                                    <div class="feature-hover"></div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <div class="container">
+                <div class="faq-title">
+                    <h2 class="animate-on-scroll language-text" data-english="Frequently Asked Questions"
+                        data-tamil="அடிக்கடி கேட்கப்படும் கேள்விகள்">Frequently Asked Questions</h2>
+                </div>
+
+                <div class="faq-container">
+                    <div class="faq-list">
+
+                        <!-- FAQ Item 1 -->
+                        <div class="faq-item animate-on-scroll stagger-delay-1">
+                            <div class="faq-question">
+                                <span class="language-text"
+                                    data-english="1. What factors should I consider before selling my gold for instant cash?"
+                                    data-tamil="1. உடனடி பணத்திற்கு என் தங்கத்தை விற்கும் முன் நான் என்ன காரணிகளை கருத்தில் கொள்ள வேண்டும்?">
+                                    1. What factors should I consider before selling my gold for instant cash?
+                                </span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p class="language-text"
+                                    data-english="Before selling your gold, consider its purity, weight, the current market gold rate, and the credibility of the gold buyer to ensure you receive the best instant cash value."
+                                    data-tamil="உங்கள் தங்கத்தை விற்கும் முன், அதன் தூய்மை, எடை, தற்போதைய சந்தை தங்க விகிதம் மற்றும் தங்க வாங்குபவரின் நம்பகத்தன்மை ஆகியவற்றைக் கவனியுங்கள், இதனால் நீங்கள் சிறந்த உடனடி பண மதிப்பைப் பெறுவீர்கள்.">
+                                    Before selling your gold, consider its purity, weight, the current market gold rate,
+                                    and the credibility of the gold buyer to ensure you receive the best instant cash
+                                    value.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 2 -->
+                        <div class="faq-item animate-on-scroll stagger-delay-2">
+                            <div class="faq-question">
+                                <span class="language-text"
+                                    data-english="2. Does RM GOLD EXCHANGE require a bill or invoice to sell gold?"
+                                    data-tamil="2. தங்கத்தை விற்க ஆர் எம் கோல்ட் எக்ஸ்சேஞ்சுக்கு பில் அல்லது இன்வாய்ஸ் தேவையா?">
+                                    2. Does RM GOLD EXCHANGE require a bill or invoice to sell gold?
+                                </span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p class="language-text"
+                                    data-english="No, you can sell your gold even without a bill or invoice. However, valid ID proof may be required for verification."
+                                    data-tamil="இல்லை, பில் அல்லது இன்வாய்ஸ் இல்லாமல் கூட நீங்கள் உங்கள் தங்கத்தை விற்கலாம். இருப்பினும், சரிபார்ப்புக்கு செல்லுபடியாகும் அடையாள ஆதாரம் தேவைப்படலாம்.">
+                                    No, you can sell your gold even without a bill or invoice. However, valid ID proof
+                                    may be required for verification.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 3 -->
+                        <div class="faq-item animate-on-scroll stagger-delay-3">
+                            <div class="faq-question">
+                                <span class="language-text"
+                                    data-english="3. How is the gold price calculated for instant cash payment?"
+                                    data-tamil="3. உடனடி பணம் செலுத்துதலுக்கான தங்க விலை எவ்வாறு கணக்கிடப்படுகிறது?">
+                                    3. How is the gold price calculated for instant cash payment?
+                                </span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p class="language-text"
+                                    data-english="The gold price is calculated based on the purity (karat), weight of the gold, and the current day's live gold rate to provide the best possible instant cash value."
+                                    data-tamil="தங்க விலை தூய்மை (கரட்), தங்கத்தின் எடை மற்றும் தற்போதைய நாளின் நேரடி தங்க விகிதத்தின் அடிப்படையில் கணக்கிடப்படுகிறது, இதன் மூலம் சிறந்த உடனடி பண மதிப்பை வழங்குகிறது.">
+                                    The gold price is calculated based on the purity (karat), weight of the gold, and
+                                    the current day's live gold rate to provide the best possible instant cash value.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 4 -->
+                        <div class="faq-item animate-on-scroll stagger-delay-4">
+                            <div class="faq-question">
+                                <span class="language-text"
+                                    data-english="4. Will I receive instant cash after selling my gold?"
+                                    data-tamil="4. என் தங்கத்தை விற்ற பிறகு எனக்கு உடனடி பணம் கிடைக்குமா?">
+                                    4. Will I receive instant cash after selling my gold?
+                                </span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p class="language-text"
+                                    data-english="Yes, RM GOLD EXCHANGE offers instant cash or immediate bank transfer once the gold evaluation is completed and agreed upon."
+                                    data-tamil="ஆம், தங்க மதிப்பீடு முடிந்து ஒப்புதல் பெற்றவுடன் ஆர்.எம்.கோல்ட் எக்ஸ்சேஞ்ச் உடனடி பணம் அல்லது உடனடி வங்கி பரிமாற்றத்தை வழங்குகிறது.">
+                                    Yes, RM GOLD EXCHANGE offers instant cash or immediate bank transfer once the gold
+                                    evaluation is completed and agreed upon.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-wave"></div>
+        <div class="container">
+            <div class="footer-content">
+                <!-- Column 1 -->
+                <div class="footer-column animate-on-scroll stagger-delay-1">
+                    <h3 class="language-text" data-english="RM Gold Exchange" data-tamil="ஆர் எம் கோல்ட் எக்ஸ்சேஞ்ச்">RM
+                        Gold Exchange</h3>
+                    <p class="language-text"
+                        data-english="Your trusted partner for buying gold and offering instant cash since 2021. Get the best value with transparent evaluation and immediate payment."
+                        data-tamil="2021 முதல் தங்கத்தை வாங்குவதற்கும் உடனடி பணத்தை வழங்குவதற்கும் உங்கள் நம்பிக்கையான கூட்டாளர். வெளிப்படையான மதிப்பீடு மற்றும் உடனடி கட்டணத்துடன் சிறந்த மதிப்பைப் பெறுங்கள்.">
+                        Your trusted partner for buying gold and offering instant cash since 2021. Get the best value
+                        with transparent evaluation and immediate payment.
+                    </p>
+
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/16ahFnppW4/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/rmgoldexchange?igsh=dzllNWpsMGdqMXI4"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/917094440944?text=Hello%20I%20am%20interested%20in%20your%20services"><i
+                                class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Column 2 -->
+                <div class="footer-column animate-on-scroll stagger-delay-2">
+                    <h3 class="language-text" data-english="Quick Links" data-tamil="விரைவு இணைப்புகள்">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> <span class="language-text"
+                                    data-english="Home" data-tamil="முகப்பு">Home</span></a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> <span class="language-text"
+                                    data-english="About Us" data-tamil="எங்களைப் பற்றி">About Us</span></a></li>
+                        <li><a href="services.html"><i class="fas fa-chevron-right"></i> <span class="language-text"
+                                    data-english="Our Services" data-tamil="எங்கள் சேவைகள்">Our Services</span></a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> <span class="language-text"
+                                    data-english="Contact" data-tamil="தொடர்புக்கு">Contact</span></a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3 -->
+                <div class="footer-column animate-on-scroll stagger-delay-3">
+                    <h3 class="language-text" data-english="Contact Info" data-tamil="தொடர்பு தகவல்">Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> <span class="language-text"
+                                    data-english="Tiruppur, Coimbatore" data-tamil="திருப்பூர், கோயம்புத்தூர்">Tiruppur,
+                                    Coimbatore</span></a></li>
+                        <li><a href="tel:+18001234567"><i class="fas fa-phone"></i> 70944 40944 , 70944 41944</a></li>
+                        <li><a href="mailto:info@goldexchange.com"><i class="fas fa-envelope"></i>
+                                rmgoldexchange@gmail.com</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> <span class="language-text"
+                                    data-english="Mon – Sun: 9:00 AM – 6:00 PM"
+                                    data-tamil="திங்கள் – ஞாயிறு: காலை 9:00 – மாலை 6:00">Mon – Sun: 9:00 AM – 6:00
+                                    PM</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright animate-on-scroll">
+                <p>&copy; 2026 RM Gold Exchange. <span class="language-text" data-english="All rights reserved"
+                        data-tamil="அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை"></span> | <a href="#"><span
+                            class="language-text" data-english="Privacy Policy" data-tamil="தனியுரிமைக் கொள்கை">Privacy
+                            Policy</span></a> | <a href="#"><span class="language-text" data-english="Terms of Service"
+                            data-tamil="சேவை விதிமுறைகள்">Terms of Service</span></a> | <a href="#"><span
+                            class="language-text" data-english="Disclosures"
+                            data-tamil="வெளிப்படுத்தல்கள்">Disclosures</span></a></p>
+                <p style="margin-top: 10px;">
+                    <span class="language-text" data-english="Designed & Developed by"
+                        data-tamil="வடிவமைப்பு & மேம்பாடு">Designed & Developed by</span> <strong>Rohil
+                        Technologies</strong>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <script>
+        // Language Management
+        let currentLanguage = 'en'; // Default language
+
+        // Function to switch language
+        function switchLanguage(lang) {
+            currentLanguage = lang;
+
+            const languageElements = document.querySelectorAll('[data-english], [data-tamil]');
+            languageElements.forEach(element => {
+                if (lang === 'en' && element.getAttribute('data-english')) {
+                    element.innerHTML = element.getAttribute('data-english');
+                }
+                if (lang === 'ta' && element.getAttribute('data-tamil')) {
+                    element.innerHTML = element.getAttribute('data-tamil');
+                }
+            });
+
+            updateLanguageButtons(lang);
+            localStorage.setItem('preferredLanguage', lang);
+        }
+
+
+        // Function to update all language button states
+        function updateLanguageButtons(lang) {
+            // Desktop top bar buttons
+            document.getElementById('englishBtn')?.classList.toggle('active', lang === 'en');
+            document.getElementById('tamilBtn')?.classList.toggle('active', lang === 'ta');
+
+            // Mobile sidebar buttons
+            document.getElementById('sidebarEnglishBtn')?.classList.toggle('active', lang === 'en');
+            document.getElementById('sidebarTamilBtn')?.classList.toggle('active', lang === 'ta');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check for saved language preference
+            const savedLanguage = localStorage.getItem('preferredLanguage');
+            if (savedLanguage) {
+                switchLanguage(savedLanguage);
+            }
+
+            // Scroll Animation Functionality
+            function initScrollAnimations() {
+                const animatedElements = document.querySelectorAll('.animate-on-scroll');
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            // Once animated, stop observing
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                });
+
+                animatedElements.forEach(element => {
+                    observer.observe(element);
+                });
+            }
+
+            // Initialize scroll animations
+            initScrollAnimations();
+
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const closeSidebar = document.getElementById('closeSidebar');
+            const sidebarNav = document.getElementById('sidebarNav');
+            const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+            function openMobileMenu() {
+                sidebarNav.classList.add('active');
+                sidebarOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeMobileMenu() {
+                sidebarNav.classList.remove('active');
+                sidebarOverlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', openMobileMenu);
+            }
+            if (closeSidebar) {
+                closeSidebar.addEventListener('click', closeMobileMenu);
+            }
+            if (sidebarOverlay) {
+                sidebarOverlay.addEventListener('click', closeMobileMenu);
+            }
+
+            // Close mobile menu when clicking a link
+            const mobileNavLinks = document.querySelectorAll('.sidebar-nav a');
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', closeMobileMenu);
+            });
+
+            // Carousel functionality
+            const carousel = document.getElementById('carousel');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const carouselDots = document.getElementById('carouselDots');
+
+            let currentSlide = 0;
+            const slides = document.querySelectorAll('.carousel-slide');
+            const totalSlides = slides.length;
+
+            // Create dots
+            if (carouselDots && slides.length > 0) {
+                for (let i = 0; i < totalSlides; i++) {
+                    const dot = document.createElement('button');
+                    dot.classList.add('carousel-dot');
+                    if (i === 0) dot.classList.add('active');
+                    dot.addEventListener('click', () => goToSlide(i));
+                    carouselDots.appendChild(dot);
+                }
+            }
+
+            function goToSlide(n) {
+                currentSlide = (n + totalSlides) % totalSlides;
+                if (carousel) {
+                    carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
+                }
+
+                // Update dots
+                if (carouselDots) {
+                    document.querySelectorAll('.carousel-dot').forEach((dot, index) => {
+                        dot.classList.toggle('active', index === currentSlide);
+                    });
+                }
+            }
+
+            function nextSlide() {
+                goToSlide(currentSlide + 1);
+            }
+
+            function prevSlide() {
+                goToSlide(currentSlide - 1);
+            }
+
+            if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+            if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+
+            // Auto slide
+            let slideInterval = setInterval(nextSlide, 5000);
+
+            // Pause on hover
+            const fullscreenCarousel = document.querySelector('.fullscreen-carousel');
+            if (fullscreenCarousel) {
+                fullscreenCarousel.addEventListener('mouseenter', () => {
+                    clearInterval(slideInterval);
+                });
+                fullscreenCarousel.addEventListener('mouseleave', () => {
+                    slideInterval = setInterval(nextSlide, 5000);
+                });
+            }
+
+            // FAQ Toggle Functionality
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const answer = question.nextElementSibling;
+                    const icon = question.querySelector('i');
+
+                    // Toggle active class on answer
+                    answer.classList.toggle('active');
+
+                    // Rotate icon
+                    if (answer.classList.contains('active')) {
+                        icon.style.transform = 'rotate(180deg)';
+                    } else {
+                        icon.style.transform = 'rotate(0deg)';
+                    }
+
+                    // Close other FAQ answers
+                    faqQuestions.forEach(otherQuestion => {
+                        if (otherQuestion !== question) {
+                            const otherAnswer = otherQuestion.nextElementSibling;
+                            const otherIcon = otherQuestion.querySelector('i');
+                            otherAnswer.classList.remove('active');
+                            otherIcon.style.transform = 'rotate(0deg)';
+                        }
+                    });
+                });
+            });
+
+            /* ===== BACK TO TOP ===== */
+            const backToTop = document.getElementById("backToTop");
+            if (backToTop) {
+                backToTop.style.opacity = "0";
+                backToTop.style.visibility = "hidden";
+
+                backToTop.addEventListener("click", e => {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+
+            /* ===== HEADER SHADOW ===== */
+            const header = document.querySelector("header");
+            window.addEventListener("scroll", () => {
+                if (!header) return;
+
+                header.style.boxShadow =
+                    window.scrollY > 50
+                        ? "0 6px 20px rgba(0,0,0,0.15)"
+                        : "0 4px 12px rgba(0,0,0,0.1)";
+
+                if (backToTop) {
+                    backToTop.style.opacity = window.scrollY > 300 ? "1" : "0";
+                    backToTop.style.visibility = window.scrollY > 300 ? "visible" : "hidden";
+                }
+
+                // Animate elements on scroll
+                const animateElements = document.querySelectorAll('.animate-on-scroll');
+                animateElements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight / 1.2;
+
+                    if (elementPosition < screenPosition) {
+                        element.classList.add('visible');
+                    }
+                });
+            });
+
+            // Set active nav links based on current page
+            function setActiveNavLink() {
+                const currentPath = window.location.pathname;
+                const currentPage = currentPath.split('/').pop() || 'index.html';
+
+                // Remove active class from all links
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                });
+
+                // Add active class to current page link
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    if (link.getAttribute('href') === currentPage) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+
+            // Initialize active nav links
+            setActiveNavLink();
+
+            // Reinitialize animations on page resize
+            window.addEventListener('resize', initScrollAnimations);
+
+            // Fix for mobile viewport height
+            const vh = window.innerHeight * 0.01;
+            document.documentElement.style.setProperty('--vh', `${vh}px`);
+
+            // Recalculate on resize
+            window.addEventListener('resize', () => {
+                const vh = window.innerHeight * 0.01;
+                document.documentElement.style.setProperty('--vh', `${vh}px`);
+            });
+        });
+    </script>
+</body>
+
+</html>
